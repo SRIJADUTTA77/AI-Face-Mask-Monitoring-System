@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Snapshot Audit Viewer</title>
+
+<style>
+
+body{
+font-family:'Segoe UI',sans-serif;
+background:#f4f6f8;
+margin:0;
+padding:30px;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.header h2{
+margin:0;
+}
+
+.buttons{
+display:flex;
+gap:10px;
+}
+
+.btn{
+padding:10px 16px;
+border-radius:6px;
+text-decoration:none;
+font-weight:bold;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+.back{
+background:#0078D4;
+}
+
+.clean{
+background:#D83B01;
+}
+
+.back:hover{
+background:#005fa3;
+}
+
+.clean:hover{
+background:#a52a00;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+gap:20px;
+}
+
+.snapshot{
+background:white;
+border-radius:10px;
+box-shadow:0 2px 8px rgba(0,0,0,0.1);
+padding:12px;
+text-align:center;
+}
+
+.snapshot img{
+width:100%;
+border-radius:6px;
+margin-bottom:10px;
+}
+
+.meta{
+font-size:14px;
+color:#555;
+}
+
+.meta strong{
+color:#222;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+<h2>📸 Snapshot Audit Viewer</h2>
+
+<div class="buttons">
+
+<a class="btn back" href="/">⬅ Back to Camera</a>
+
+<form action="/clean_db" method="POST">
+<button class="btn clean" type="submit">🧹 Clean Database</button>
+</form>
+
+</div>
+
+</div>
+
+<div class="grid">
+
+{% for entry in entries %}
+
+<div class="snapshot">
+
+<img src="/snapshots/{{ entry.filename }}">
+
+<div class="meta">
+
+<strong>Label:</strong> {{ entry.label }}<br>
+<strong>Confidence:</strong> {{ entry.confidence }}<br>
+<strong>Timestamp:</strong> {{ entry.timestamp }}
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>
